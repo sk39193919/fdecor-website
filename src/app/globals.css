@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0D0D0D;
+  --foreground: #EDE8DF;
+  --gold: #C9A84C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Prevent white flash — applied before any JS runs */
+html {
+  background: #0D0D0D !important;
+  scroll-behavior: smooth;
+}
+body {
+  background: #0D0D0D !important;
+  color: var(--foreground);
+  font-family: Georgia, "Times New Roman", serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+#__next {
+  background: #0D0D0D !important;
+}
+
+/* GPU-composited layer for sections — eliminates paint flicker */
+.section-wrapper {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Gold divider */
+.gold-divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C9A84C 30%, #E2C47A 50%, #C9A84C 70%, transparent);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0D0D0D; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #C9A84C, #A8882F); border-radius: 3px; }
+
+/* Heading warm glow helper */
+.heading-glow {
+  text-shadow: 0 0 60px rgba(201, 168, 76, 0.15);
+}
+
+.section-warm {
+  background: linear-gradient(180deg, #141414 0%, #181510 50%, #141414 100%);
+}
+
+/* ── Client logo filters ── */
+.client-logo {
+  filter: brightness(0) invert(1);
+  transition: filter 0.4s ease;
+}
+.group:hover .client-logo {
+  filter: brightness(0) invert(1) sepia(1) saturate(5) hue-rotate(5deg);
+}
+
+/* Jaypee text logo */
+.jaypee-logo-text {
+  color: rgba(245, 240, 232, 0.8);
+  letter-spacing: 0.2em;
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+.group:hover .jaypee-logo-text {
+  color: #C9A84C;
+  text-shadow: 0 0 24px rgba(201, 168, 76, 0.35);
+}
+
+/* ── Skeleton shimmer loader ── */
+@keyframes gold-shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #1A1A1A 0%,
+    #1A1A1A 35%,
+    rgba(201, 168, 76, 0.1) 50%,
+    #1A1A1A 65%,
+    #1A1A1A 100%
+  );
+  background-size: 1200px 100%;
+  animation: gold-shimmer 1.8s linear infinite;
+}
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 168, 76, 0.25) 15%,
+    rgba(201, 168, 76, 0.7) 50%,
+    rgba(201, 168, 76, 0.25) 85%,
+    transparent 100%
+  );
+}
+
+/* Below-fold performance */
+.below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}
+
+/* Reduce motion — covers pseudo-elements too */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
